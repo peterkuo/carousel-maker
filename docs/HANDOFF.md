@@ -78,3 +78,11 @@ node tools/preview.mjs
 - 下一步（GH 發布員）：單線排隊執行建倉、推送 `main`、啟用 Pages、線上驗收與投遞 `directory-queue`。
 - 轉正（移除 `Beta`）前待辦：補齊其餘 16 語系產品控制項翻譯，並執行 5 角色黑盒假人驗貨（Persona QA）。
 - 已知限制：`localStorage` 配額約 5MB，若放入多張大型高解析 PNG 可能觸發配額提示（會自動提醒改用「匯出 JSON 備份」）；最多支援 12 頁。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T13:48:29.536Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/carousel-maker（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/carousel-maker/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs carousel-maker --sync --queue` 投遞至 `webApps` 待合批收錄。
