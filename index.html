@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="Carousel Maker — design seamless multi-slide Instagram & LinkedIn carousels on a continuous horizontal canvas with cross-slide images and one-click PNG/PDF slice export. 100% offline, no login.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Carousel Maker">
+  <meta property="og:description" content="Continuous horizontal canvas for IG/LinkedIn carousels with spanning images and one-click PNG/PDF slice export.">
+  <title>Carousel Maker</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./export.js"></script>
+  <script defer src="./templates.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="4.5" width="6" height="15" rx="1.5"/>
+            <rect x="9" y="3.5" width="6" height="17" rx="1.5"/>
+            <rect x="15.5" y="4.5" width="6" height="15" rx="1.5"/>
+            <line x1="6" y1="14" x2="14" y2="14" stroke-width="2.4"/>
+          </svg>
+        </span>
+        <strong id="appTitle" data-text="appName">Carousel Maker</strong>
+        <small id="version" dir="ltr">v001 · Beta</small>
+        <span class="author-tag" dir="ltr">by TaiOne</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="undoBtn" type="button" class="icon-btn" aria-label="Undo" title="Undo (Ctrl+Z)" disabled>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>
+          </svg>
+        </button>
+        <button id="redoBtn" type="button" class="icon-btn" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>
+          </svg>
+        </button>
+        <button id="openTemplates" type="button" class="btn-subtle">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/>
+            <rect x="3" y="15" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/>
+          </svg>
+          <span data-text="templates">Templates</span>
+        </button>
+        <button id="openExport" type="button" class="btn-primary">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+          <span data-text="export">Export</span>
+        </button>
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-column" aria-label="Canvas workspace">
+        <div class="tool-ribbon">
+          <div class="tool-group">
+            <button id="addTextBtn" type="button" class="tool-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 6V4h14v2"/><path d="M12 4v16"/><path d="M9 20h6"/>
+              </svg>
+              <span data-text="addText">Text</span>
+            </button>
+            <button id="addImageBtn" type="button" class="tool-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.5"/>
+                <path d="m21 15-4.5-4.5L7 20"/>
+              </svg>
+              <span data-text="addImage">Image</span>
+            </button>
+            <input id="imageInput" type="file" accept="image/*" hidden>
+            <button id="addShapeBtn" type="button" class="tool-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="6" width="11" height="12" rx="2"/><circle cx="16.5" cy="12" r="4.5"/>
+              </svg>
+              <span data-text="addShape">Shape</span>
+            </button>
+          </div>
+          <div class="tool-group">
+            <button id="toggleGuidesBtn" type="button" class="tool-btn active" aria-pressed="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20" stroke-dasharray="2.5 2"/><line x1="15" y1="4" x2="15" y2="20" stroke-dasharray="2.5 2"/>
+              </svg>
+              <span data-text="guides">Guides</span>
+            </button>
+            <div class="zoom-group" dir="ltr">
+              <button id="zoomOutBtn" type="button" class="zoom-btn" aria-label="Zoom out">−</button>
+              <output id="zoomReadout" class="zoom-readout">100%</output>
+              <button id="zoomInBtn" type="button" class="zoom-btn" aria-label="Zoom in">+</button>
+              <button id="zoomFitBtn" type="button" class="zoom-btn zoom-fit" data-text="fit">Fit</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="canvasViewport" class="canvas-viewport" tabindex="0">
+          <div id="canvasStage" class="canvas-stage">
+            <div id="panorama" class="panorama" role="application" aria-label="Continuous carousel canvas"></div>
+          </div>
+        </div>
+
+        <div class="slide-strip-bar">
+          <div id="slideStrip" class="slide-strip" role="tablist" aria-label="Slides"></div>
+          <div class="slide-strip-actions">
+            <button id="addSlideBtn" type="button" class="tool-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+              <span data-text="addSlide">Slide</span>
+            </button>
+            <label class="ratio-picker">
+              <select id="ratioSelect" aria-label="Aspect ratio">
+                <option value="4:5">4:5 IG</option>
+                <option value="1:1">1:1</option>
+                <option value="16:9">16:9</option>
+                <option value="9:16">9:16</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <aside class="inspector" aria-label="Properties inspector">
+        <div class="inspector-tabs" role="tablist">
+          <button id="tabLayer" type="button" class="itab active" role="tab" aria-selected="true" data-text="tabLayer">Layer</button>
+          <button id="tabDeck" type="button" class="itab" role="tab" aria-selected="false" data-text="tabDeck">Deck</button>
+        </div>
+
+        <div id="layerPanel" class="inspector-body">
+          <div id="noSelectionState" class="empty-inspector">
+            <p data-text="selectHint">Select any element on the canvas to edit, or drag across slide seams to create a seamless panorama.</p>
+            <div class="quick-actions-stack">
+              <button id="quickAddText" type="button" class="btn-subtle full" data-text="addText">+ Add text</button>
+              <button id="quickAddImage" type="button" class="btn-subtle full" data-text="addImage">+ Add image</button>
+            </div>
+          </div>
+
+          <div id="selectionControls" hidden>
+            <div class="field-row">
+              <span id="layerTypeLabel" class="chip-label">Text</span>
+              <div class="mini-actions">
+                <button id="dupLayerBtn" type="button" class="mini-btn" data-text="duplicate">Copy</button>
+                <button id="delLayerBtn" type="button" class="mini-btn danger" data-text="delete">Delete</button>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <label class="field-label" data-text="spanAlign">Cross-slide placement</label>
+              <div class="btn-grid-3">
+                <button id="fitSlideBtn" type="button" class="mini-btn" data-text="fitSlide">Fit slide</button>
+                <button id="spanTwoBtn" type="button" class="mini-btn" data-text="spanTwo">Span 2</button>
+                <button id="centerSlideBtn" type="button" class="mini-btn" data-text="centerOn">Center</button>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <label class="field-label" data-text="layerOrder">Order</label>
+              <div class="btn-grid-2">
+                <button id="sendBackBtn" type="button" class="mini-btn" data-text="sendBack">Backward</button>
+                <button id="bringFwdBtn" type="button" class="mini-btn" data-text="bringFwd">Forward</button>
+              </div>
+            </div>
+
+            <!-- Text controls -->
+            <div id="textFields" hidden>
+              <div class="field-block">
+                <label for="textContentInput" class="field-label" data-text="textContent">Content</label>
+                <textarea id="textContentInput" rows="3"></textarea>
+              </div>
+              <div class="field-row-2">
+                <div class="field-block">
+                  <label for="fontFamilySelect" class="field-label" data-text="font">Font</label>
+                  <select id="fontFamilySelect">
+                    <option value="sans" data-text="fontSans">Sans</option>
+                    <option value="serif" data-text="fontSerif">Serif</option>
+                    <option value="mono" data-text="fontMono">Mono</option>
+                  </select>
+                </div>
+                <div class="field-block">
+                  <label for="fontWeightSelect" class="field-label" data-text="weight">Weight</label>
+                  <select id="fontWeightSelect">
+                    <option value="400">400</option>
+                    <option value="500">500</option>
+                    <option value="600">600</option>
+                    <option value="700">700</option>
+                    <option value="800">800</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-row-2">
+                <div class="field-block">
+                  <label for="fontSizeInput" class="field-label"><span data-text="fontSize">Size</span> <output id="fontSizeVal">64</output></label>
+                  <input id="fontSizeInput" type="range" min="18" max="200" step="2">
+                </div>
+                <div class="field-block">
+                  <label for="lineHeightInput" class="field-label"><span data-text="lineHeight">Leading</span> <output id="lineHeightVal">1.15</output></label>
+                  <input id="lineHeightInput" type="range" min="0.85" max="2" step="0.05">
+                </div>
+              </div>
+              <div class="field-row-2">
+                <div class="field-block">
+                  <label for="textColorInput" class="field-label" data-text="color">Color</label>
+                  <input id="textColorInput" type="color">
+                </div>
+                <div class="field-block">
+                  <label for="textBgInput" class="field-label" data-text="highlight">Highlight</label>
+                  <div class="color-toggle-row">
+                    <input id="textBgInput" type="color">
+                    <button id="clearTextBgBtn" type="button" class="mini-btn" data-text="none">None</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field-block">
+                <label class="field-label" data-text="align">Alignment</label>
+                <div class="btn-grid-3">
+                  <button id="alignLeftBtn" type="button" class="mini-btn" data-text="alignLeft">Left</button>
+                  <button id="alignCenterBtn" type="button" class="mini-btn" data-text="alignCenter">Center</button>
+                  <button id="alignRightBtn" type="button" class="mini-btn" data-text="alignRight">Right</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Image controls -->
+            <div id="imageFields" hidden>
+              <div class="field-block">
+                <label for="imgFitSelect" class="field-label" data-text="imageFit">Image fit</label>
+                <select id="imgFitSelect">
+                  <option value="cover" data-text="fitCover">Cover (crop)</option>
+                  <option value="contain" data-text="fitContain">Contain (full)</option>
+                </select>
+              </div>
+              <div class="field-block">
+                <button id="replaceImageBtn" type="button" class="btn-subtle full" data-text="replaceImage">Replace image</button>
+              </div>
+            </div>
+
+            <!-- Shape controls -->
+            <div id="shapeFields" hidden>
+              <div class="field-row-2">
+                <div class="field-block">
+                  <label for="shapeKindSelect" class="field-label" data-text="shapeKind">Shape</label>
+                  <select id="shapeKindSelect">
+                    <option value="rect" data-text="shapeRect">Rectangle</option>
+                    <option value="circle" data-text="shapeCircle">Circle / Oval</option>
+                    <option value="pill" data-text="shapePill">Pill</option>
+                    <option value="line" data-text="shapeLine">Divider line</option>
+                  </select>
+                </div>
+                <div class="field-block">
+                  <label for="shapeFillInput" class="field-label" data-text="fill">Fill</label>
+                  <input id="shapeFillInput" type="color">
+                </div>
+              </div>
+              <div class="field-block">
+                <label for="shapeStrokeInput" class="field-label"><span data-text="border">Border</span> <output id="shapeStrokeVal">0</output></label>
+                <input id="shapeStrokeInput" type="range" min="0" max="24" step="1">
+              </div>
+              <div class="field-block">
+                <label for="shapeStrokeColorInput" class="field-label" data-text="borderColor">Border color</label>
+                <input id="shapeStrokeColorInput" type="color">
+              </div>
+            </div>
+
+            <!-- Common geometry / style controls -->
+            <div class="field-row-2">
+              <div class="field-block">
+                <label for="layerRadiusInput" class="field-label"><span data-text="radius">Radius</span> <output id="layerRadiusVal">0</output></label>
+                <input id="layerRadiusInput" type="range" min="0" max="200" step="2">
+              </div>
+              <div class="field-block">
+                <label for="layerOpacityInput" class="field-label"><span data-text="opacity">Opacity</span> <output id="layerOpacityVal">100%</output></label>
+                <input id="layerOpacityInput" type="range" min="0.1" max="1" step="0.05">
+              </div>
+            </div>
+            <div class="field-block">
+              <label for="layerRotateInput" class="field-label"><span data-text="rotate">Rotate</span> <output id="layerRotateVal">0°</output></label>
+              <input id="layerRotateInput" type="range" min="-45" max="45" step="1">
+            </div>
+          </div>
+        </div>
+
+        <div id="deckPanel" class="inspector-body" hidden>
+          <div class="field-block">
+            <label for="deckTitleInput" class="field-label" data-text="deckTitle">Project name</label>
+            <input id="deckTitleInput" type="text" maxlength="80">
+          </div>
+
+          <div class="field-block">
+            <label class="field-label" data-text="themePreset">Editorial palettes</label>
+            <div id="themeSwatches" class="theme-swatches"></div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-block">
+              <label for="bgColorAInput" class="field-label" data-text="bgStart">BG start</label>
+              <input id="bgColorAInput" type="color">
+            </div>
+            <div class="field-block">
+              <label for="bgColorBInput" class="field-label" data-text="bgEnd">BG end</label>
+              <input id="bgColorBInput" type="color">
+            </div>
+          </div>
+
+          <div class="field-block">
+            <label for="bgPatternSelect" class="field-label" data-text="bgPattern">Texture</label>
+            <select id="bgPatternSelect">
+              <option value="none" data-text="patNone">Clean</option>
+              <option value="dots" data-text="patDots">Fine dots</option>
+              <option value="grid" data-text="patGrid">Hairline grid</option>
+            </select>
+          </div>
+
+          <div class="field-block">
+            <label for="handleInput" class="field-label" data-text="handleLabel">Header handle</label>
+            <input id="handleInput" type="text" maxlength="40" placeholder="@yourhandle">
+          </div>
+
+          <div class="field-block checkbox-row">
+            <input id="showCounterInput" type="checkbox">
+            <label for="showCounterInput" data-text="showCounter">Show page counter (01 / 05)</label>
+          </div>
+          <div class="field-block checkbox-row">
+            <input id="showSwipeHintInput" type="checkbox">
+            <label for="showSwipeHintInput" data-text="showSwipeHint">Show swipe arrow hint</label>
+          </div>
+
+          <div class="field-block slide-manage-block">
+            <label class="field-label" data-text="activeSlide">Active slide</label>
+            <div class="btn-grid-2">
+              <button id="moveSlideLeftBtn" type="button" class="mini-btn" data-text="moveLeft">Move ←</button>
+              <button id="moveSlideRightBtn" type="button" class="mini-btn" data-text="moveRight">Move →</button>
+              <button id="dupSlideBtn" type="button" class="mini-btn" data-text="duplicate">Copy</button>
+              <button id="delSlideBtn" type="button" class="mini-btn danger" data-text="deleteSlide">Remove</button>
+            </div>
+          </div>
+
+          <div class="field-block danger-zone">
+            <button id="resetDeckBtn" type="button" class="mini-btn danger full" data-text="resetProject">Reset to starter deck</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Export Dialog -->
+  <dialog id="exportDialog" aria-labelledby="exportHeading">
+    <form method="dialog" class="dialog-head">
+      <h2 id="exportHeading" data-text="exportTitle">Export &amp; Backup</h2>
+      <button id="closeExportBtn" class="icon-btn" aria-label="Close">×</button>
+    </form>
+    <p class="dialog-desc" data-text="exportHint">Rendered locally at full resolution on your device. Nothing is uploaded.</p>
+    <div class="export-meta">
+      <span id="exportSpecLabel" dir="ltr">5 slides · 1080×1350</span>
+    </div>
+    <div class="export-actions">
+      <button id="exportZipBtn" type="button" class="btn-primary full">
+        <span data-text="exportAllPng">Download all PNG slices (.zip)</span>
+      </button>
+      <button id="exportPdfBtn" type="button" class="btn-primary full">
+        <span data-text="exportPdf">Download LinkedIn PDF (multi-page)</span>
+      </button>
+      <button id="exportCurrentBtn" type="button" class="btn-subtle full">
+        <span data-text="exportCurrent">Download current slide PNG</span>
+      </button>
+    </div>
+    <hr class="dialog-rule">
+    <div class="export-actions">
+      <button id="exportJsonBtn" type="button" class="btn-subtle full" data-text="backupJson">Export project backup (.json)</button>
+      <button id="importJsonBtn" type="button" class="btn-subtle full" data-text="restoreJson">Import project backup (.json)</button>
+      <input id="jsonFileInput" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="exportStatus" class="export-status" role="status"></p>
+  </dialog>
+
+  <!-- Templates Dialog -->
+  <dialog id="templatesDialog" aria-labelledby="templatesHeading">
+    <form method="dialog" class="dialog-head">
+      <h2 id="templatesHeading" data-text="templatesTitle">Starter Templates</h2>
+      <button id="closeTemplatesBtn" class="icon-btn" aria-label="Close">×</button>
+    </form>
+    <p class="dialog-desc" data-text="templatesHint">Load a ready-made continuous layout. You can always undo right after.</p>
+    <div id="templatesList" class="templates-grid"></div>
+  </dialog>
+
+  <!-- Help Dialog (preserves standard template structure for verify.mjs) -->
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" class="icon-btn" aria-label="Close">×</button>
+    </form>
+    <p data-text="appIntro"></p>
+    <ul class="help-tips">
+      <li data-text="tipSpan"></li>
+      <li data-text="tipExport"></li>
+      <li data-text="tipPrivacy"></li>
+      <li data-text="tipShortcuts"></li>
+    </ul>
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="carousel-maker.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=carousel-maker&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+</body>
+</html>
