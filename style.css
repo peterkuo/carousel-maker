@@ -908,3 +908,12 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .canvas-stage { padding-top: 46px; }
 .slide-badge-top { top: 10px; margin-inline-start: 3px; min-height: 26px; min-width: 30px; }
 .slide-badge-top::after { content: ""; position: absolute; inset: calc(50% - 22px); }
+
+@media (max-width: 860px) {
+  .topbar-actions { flex-wrap: wrap; }
+}
+@media (max-width: 385px) {
+  .topbar-actions .btn-subtle,
+  .topbar-actions .btn-primary { flex: 1 1 auto; white-space: normal; overflow-wrap: anywhere; }
+  .topbar-actions #language { flex: 1 1 calc(100% - 48px); max-width: none; }
+}
