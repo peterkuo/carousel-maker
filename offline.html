@@ -917,6 +917,11 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Reserve a 44px touch area around compact controls. */
+.canvas-stage { padding-top: 46px; }
+.slide-badge-top { top: 10px; margin-inline-start: 3px; min-height: 26px; min-width: 30px; }
+.slide-badge-top::after { content: ""; position: absolute; inset: calc(50% - 22px); }
 </style>
 </head>
 <body>
@@ -1339,7 +1344,7 @@ SOFTWARE.</pre></details>
 
   <div id="toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -3316,7 +3321,7 @@ function renderCanvasOverlays() {
   const box = document.createElement('div');
   box.className = 'selection-box';
   box.style.left = (4 + sel.x * zoom) + 'px';
-  box.style.top = (28 + sel.y * zoom) + 'px';
+  box.style.top = (parseFloat(getComputedStyle(stage).paddingTop) + sel.y * zoom) + 'px';
   box.style.width = (sel.w * zoom) + 'px';
   box.style.height = (sel.h * zoom) + 'px';
   box.style.transform = sel.rotate ? `rotate(${sel.rotate}deg)` : '';

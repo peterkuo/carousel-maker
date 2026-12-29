@@ -476,7 +476,7 @@ function renderCanvasOverlays() {
   const box = document.createElement('div');
   box.className = 'selection-box';
   box.style.left = (4 + sel.x * zoom) + 'px';
-  box.style.top = (28 + sel.y * zoom) + 'px';
+  box.style.top = (parseFloat(getComputedStyle(stage).paddingTop) + sel.y * zoom) + 'px';
   box.style.width = (sel.w * zoom) + 'px';
   box.style.height = (sel.h * zoom) + 'px';
   box.style.transform = sel.rotate ? `rotate(${sel.rotate}deg)` : '';
